@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOXIN GPS 仪表盘</title>
+<style>
+/* Phông đơn cách Noto Sans Mono CJK (giấy phép SIL OFL), đã rút gọn và nhúng sẵn
+   để máy nào cũng hiển thị giống nhau, không cần mạng. Dòng dài này là dữ liệu phông. */
+@font-face{font-family:"HMI";font-weight:700;src:url(data:font/woff;base64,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) format("woff")}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#15171c;color:#d9dde5;color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;justify-content:center;padding:16px 10px 32px}
+main{width:min(100%,900px);display:flex;flex-direction:column;gap:18px}
+
+/* ---------- Thân màn hình và 5 nút bên phải ---------- */
+.device{container-type:inline-size;width:100%;margin:0 auto;max-width:max(300px,calc((100vh - 32px) * 1.75))}
+@supports (height:100svh){.device{max-width:max(300px,calc((100svh - 32px) * 1.75))}}
+.case{display:flex;gap:1.6cqw;padding:3cqw 1.2cqw 4cqw 3.4cqw;border:1px solid #3b404a;border-radius:2.6cqw;
+      background:linear-gradient(160deg,#272a32 0,#08090c 30%,#0b0d11 100%);box-shadow:0 14px 30px #0009}
+#lcd{flex:1;min-width:0;width:100%;aspect-ratio:800/480;display:block;background:#000208;
+     font-family:"HMI",monospace;font-weight:700;user-select:none;-webkit-user-select:none}
+#lcd text{font-size:44px;white-space:pre}
+#lcd .big{font-size:205px}
+.keys{width:11.5cqw;display:flex;flex-direction:column}
+.keys button{flex:1;display:flex;align-items:center;justify-content:space-between;background:none;border:0;cursor:pointer;
+     color:#e8ecf3;font:700 clamp(13px,3.6cqw,30px)/1 "HMI",monospace;padding:0 .5cqw;
+     touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.keys i{width:4.6cqw;height:4.6cqw;border-radius:50%;border:.4cqw solid #2d313a;
+     background:radial-gradient(circle at 35% 30%,#515866,#0c0d11 72%)}
+.keys button:active i{background:#2d7dff;box-shadow:0 0 2cqw #2d7dff}
+button:focus-visible,input:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+
+/* ---------- Cụm điều khiển giả lập xe ---------- */
+.bike{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+      background:#1e2128;border-radius:16px;padding:14px 16px}
+#power{width:62px;height:62px;border-radius:50%;cursor:pointer;border:5px solid #707782;
+       background:#101218;display:grid;place-items:center}
+#power span{width:30px;height:30px;border-radius:50%;border:4px solid #3a404b}
+#power[aria-pressed="true"] span{border-color:#2f7bff;box-shadow:0 0 14px 3px #2f7bff,inset 0 0 10px #2f7bff}
+.throttle{display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0;align-items:stretch}
+#accelerator{width:100%;height:42px;border:1px solid #ff9b3d;border-radius:10px;
+       background:linear-gradient(180deg,#ff9b32,#d95a12);color:#fff;font-size:25px;font-weight:900;
+       letter-spacing:2px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;
+       -webkit-tap-highlight-color:transparent;box-shadow:inset 0 1px 0 #ffd39b,0 3px 10px #0008}
+#accelerator:active,#accelerator[aria-pressed="true"]{background:linear-gradient(180deg,#ffc16b,#ef741b);
+       box-shadow:0 0 14px #ff8a1f,inset 0 1px 4px #8b3100;transform:translateY(1px)}
+#brake{height:62px;min-width:76px;border-radius:12px;border:0;background:#b3261e;color:#fff;font-weight:700;font-size:16px;
+       cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#brake.on{background:#ff4a3d}
+
+.help{font-size:14px;line-height:1.6;color:#aab1be;padding:0 4px}
+.help b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="device">
+    <div class="case">
+      <svg id="lcd" viewBox="0 0 800 480" role="img" aria-label="仪表屏幕">
+        <defs>
+          <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c4ff45"/><stop offset=".45" stop-color="#8cfc00"/><stop offset="1" stop-color="#56bd00"/>
+          </linearGradient>
+          <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#d81e10"/>
+          </linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5f7fa"/><stop offset=".5" stop-color="#a5adb8"/><stop offset="1" stop-color="#525963"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ===== MÀN KHỞI ĐỘNG ===== -->
+        <g id="boot" style="display:none">
+          <g id="logo" fill="#fff" text-anchor="middle"></g>
+          <g id="bootInfo" fill="#b6fff0">
+            <text id="ver" data-x="36" y="464"></text>
+            <text id="model" data-x="429" y="464"></text>
+          </g>
+        </g>
+
+        <!-- ===== MÀN CHÍNH ===== data-x: toạ độ ngang; data-a="e": canh phải, "m": canh giữa -->
+        <g id="main">
+          <path fill="none" stroke="#1a37dc" stroke-width="3"
+                d="M2 5H797V477H2Z M2 61H556 M2 111H556 M2 275H797 M2 325H797 M2 375H797 M2 425H797
+                   M282 5V111 M556 5V275 M206 111V275 M231 275V325 M501 275V325 M255 325V375 M500 325V375 M395 375V477"/>
+
+          <g fill="#ffe640">
+            <text data-x="8" y="51">控制器</text>   <text id="ctrl" data-x="248" data-a="e" y="51"></text>
+            <text data-x="294" y="51">电机</text> <text id="motor" data-x="540" data-a="e" y="51"></text>
+            <rect id="motorDash" x="447" y="33" width="75" height="4"/>
+          </g>
+          <g fill="#ff3d36">
+            <text data-x="6" y="101">环境</text>    <text id="air" data-x="248" data-a="e" y="101"></text>
+            <text data-x="294" y="101">倾角</text> <text id="tilt" data-x="512" data-a="e" y="101"></text>
+          </g>
+
+          <g fill="#fff">
+            <text id="status" data-x="106" data-a="m" y="212"></text>
+            <text id="speed" class="big" data-x="377" data-a="m" data-w="114" y="268"></text>
+          </g>
+
+          <!-- Biểu tượng pin -->
+          <rect x="578" y="31" width="16" height="74" rx="7" fill="url(#metal)"/>
+          <rect x="588" y="23" width="188" height="90" rx="10" fill="#16191d" stroke="#59616b" stroke-width="2"/>
+          <rect id="battFill" x="591" y="26" width="155" height="84" rx="8" fill="url(#lime)"/>
+          <rect x="773" y="29" width="12" height="78" rx="5" fill="url(#metal)"/>
+          <rect x="784" y="48" width="9" height="40" rx="3" fill="url(#metal)"/>
+
+          <g fill="#ee9fff">
+            <text data-x="686" data-a="m" y="189">电压</text>
+            <text id="volt" data-x="725" data-a="e" y="239"></text><text data-x="731" y="239">V</text>
+          </g>
+
+          <g fill="#b0f3ff">
+            <text id="gear" data-x="6" y="316"></text>     <text id="limit" data-x="224" data-a="e" y="316"></text>
+            <text data-x="238" y="316">输出</text>       <text id="output" data-x="486" data-a="e" y="316"></text>
+            <text data-x="504" y="316">转速</text>          <text id="rpm" data-x="788" data-a="e" y="316"></text>
+          </g>
+          <g fill="#ff3d36">
+            <text data-x="4" y="365">相电流</text>   <text id="phase" data-x="251" data-a="e" y="365"></text>
+            <text data-x="261" y="365">母线</text>   <text id="bus" data-x="494" data-a="e" y="365"></text>
+            <text data-x="504" y="365">功率</text> <text id="power_kw" data-x="748" data-a="e" y="365"></text>
+            <text data-x="748" y="365">kW</text>
+          </g>
+          <g fill="#90fa50">
+            <text data-x="6" y="414">能耗</text>    <text id="econs" data-x="309" data-a="e" y="414"></text><text data-x="317" y="414">Wh</text>
+            <text data-x="404" y="414">能量回收</text> <text id="eregen" data-x="727" data-a="e" y="414"></text><text data-x="735" y="414">Wh</text>
+          </g>
+          <g fill="#fff">
+            <text data-x="28" y="465">单程里程</text>  <text id="trip" data-x="336" data-a="e" y="465"></text><text data-x="340" y="465">km</text>
+            <text data-x="443" y="465">总里程</text>  <text id="odo" data-x="738" data-a="e" y="465"></text><text data-x="742" y="465">km</text>
+          </g>
+        </g>
+
+        <!-- ===== MÀN CÀI ĐẶT (vẽ bằng JavaScript) ===== -->
+        <g id="menu" style="display:none"></g>
+      </svg>
+    </div>
+  </div>
+
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ================= CẤU HÌNH – sửa ở đây ================= */
+const DISPLAY_SCALE = 1; // GPS速度按真实 km/h 显示
+const MAX_MOTOR_POWER_W = 1500; // giới hạn công suất mô phỏng 1.5 kW
+const CFG = {
+  brand: 'MOXIN', version: '20250816', model: '1201500',
+  voltFull: 99, voltEmpty: 72,      // dùng để vẽ mức pin
+  topSpeed: [45, 75, 110],          // km/h tối đa của Gear 1, 2, 3
+  motorRatio: 7                     // tỉ số truyền, dùng tính RPM
+};
+const DEFAULTS = { gearA: [499, 749, 999], wheel: 1.90 };   // dòng giới hạn mỗi số (A), chu vi bánh (m)
+const MODES = {
+  ECO:    { power: .6, top: .75, resp: .5 },
+  NORMAL: { power: 1,  top: .9,  resp: .8 },
+  SPORT:  { power: 1,  top: 1,   resp: 1.6 }
+};
+const MODE_LABELS = { ECO: '节能', NORMAL: '标准', SPORT: '运动' };
+
+/* ================= DỮ LIỆU HIỂN THỊ (giống trong video) ================= */
+const data = {
+  ctrlTemp: 27, airTemp: 17, motorTemp: null, tilt: 8,
+  mode: 'NORMAL', status: null, gear: 1, limitA: null,
+  speed: 0, output: 0, rpm: 0, phaseA: 1, busA: 0, powerKW: 0,
+  voltage: 95.4, eCons: 0, eRegen: 0, trip: 0, odo: 170.6
+};
+
+/* ---------- lưu cài đặt, TRIP, ODO trên trình duyệt ---------- */
+const settings = { gearA: [...DEFAULTS.gearA], wheel: DEFAULTS.wheel };
+try {
+  const s = JSON.parse(localStorage.getItem('moxinDash'));
+  if (s) { Object.assign(settings, s.settings); data.trip = +s.trip || 0; data.odo = +s.odo || data.odo; }
+} catch (e) { /* trình duyệt chặn lưu: bỏ qua */ }
+function save() {
+  if (external) return;
+  try { localStorage.setItem('moxinDash', JSON.stringify({ settings, trip: data.trip, odo: data.odo })); } catch (e) {}
+}
+
+/* ================= VẼ CHỮ ================= */
+// Mỗi ký tự rộng đúng 24 đơn vị (℃ rộng gấp đôi) nên bố cục không bị lệch
+function put(el, text) {
+  if (text !== undefined && el.textContent !== text) el.textContent = text;
+  const cells = [...el.textContent].reduce((n, c) => n + (c === '℃' ? 2 : 1), 0);
+  const w = cells * Number(el.dataset.w || 24);
+  const x = Number(el.dataset.x), a = el.dataset.a;
+  el.setAttribute('x', a === 'e' ? x - w : a === 'm' ? x - w / 2 : x);
+  el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  if (cells) el.setAttribute('textLength', w); else el.removeAttribute('textLength');
+}
+
+const int = v => String(Math.round(v) || 0);
+const one = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);
+
+function render() {
+  const d = data;
+  put($('ctrl'), int(d.ctrlTemp) + '℃');
+  put($('air'), int(d.airTemp) + '℃');
+  const hasMotor = d.motorTemp != null;                 // chưa có cảm biến thì hiện "——"
+  $('motorDash').style.display = hasMotor ? 'none' : '';
+  put($('motor'), hasMotor ? int(d.motorTemp) + '℃' : '');
+  put($('tilt'), int(d.tilt));
+  put($('status'), d.status === 'REGEN' ? '能量回收' : d.status === 'BRAKE' ? '制动' : (MODE_LABELS[d.mode] || d.mode));
+  const speed = int(d.speed);
+  $('speed').dataset.w = Math.min(114, 324 / speed.length);   // 3 chữ số thì hẹp lại cho vừa ô
+  put($('speed'), speed);
+  put($('volt'), one(d.voltage));
+
+  // Ô "Gear": tự thu nhỏ chữ khi dòng giới hạn có 4 chữ số
+  const label = d.gear + '挡';
+  const limit = int((d.limitA ?? settings.gearA[d.gear - 1]) * DISPLAY_SCALE) + 'A';
+  const cw = Math.min(24, 218 / (label.length + limit.length));
+  $('gear').dataset.w = $('limit').dataset.w = cw;
+  put($('gear'), label);
+  put($('limit'), limit);
+
+  put($('output'), int(d.output) + '%');
+  put($('rpm'), int(d.rpm * DISPLAY_SCALE));
+  put($('phase'), int(d.phaseA * DISPLAY_SCALE) + 'A');
+  put($('bus'), int(d.busA * DISPLAY_SCALE) + 'A');
+  put($('power_kw'), one(d.powerKW)); // kW không nhân hệ số hiển thị
+  put($('econs'), one(d.eCons * DISPLAY_SCALE));
+  put($('eregen'), one(d.eRegen * DISPLAY_SCALE));
+  put($('trip'), one(d.trip * DISPLAY_SCALE));
+  put($('odo'), one(d.odo * DISPLAY_SCALE));
+
+  const soc = Math.max(0, Math.min(1, (d.voltage - CFG.voltEmpty) / (CFG.voltFull - CFG.voltEmpty)));
+  $('battFill').setAttribute('width', (182 * soc).toFixed(1));
+  $('battFill').setAttribute('fill', soc < .2 ? 'url(#low)' : 'url(#lime)');
+}
+
+/* ================= MÀN CÀI ĐẶT ================= */
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const gearItem = i => [(i + 1) + '挡限流', () => Math.round(settings.gearA[i] * DISPLAY_SCALE) + 'A',
+                       dir => { settings.gearA[i] = clamp(settings.gearA[i] + dir * 10, 49, 1499); }];
+const ITEMS = [
+  gearItem(0), gearItem(1), gearItem(2),
+  ['轮周长', () => settings.wheel.toFixed(2) + 'm',
+                 dir => { settings.wheel = clamp(settings.wheel + dir * .01, 1, 2.5); }],
+  ['清零单程', () => '[+]', dir => { if (dir > 0) data.trip = 0; }],
+  ['恢复默认', () => '[+]', dir => { if (dir > 0) { settings.gearA = [...DEFAULTS.gearA]; settings.wheel = DEFAULTS.wheel; } }]
+];
+let selected = 0;
+
+function renderMenu() {
+  const box = $('menu'), NS = 'http://www.w3.org/2000/svg';
+  box.replaceChildren();
+  const shape = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    box.append(el);
+    return el;
+  };
+  const write = (text, x, y, fill, align) => {
+    const el = shape('text', { y, fill });
+    el.dataset.x = x;
+    if (align) el.dataset.a = align;
+    put(el, text);
+  };
+  shape('rect', { x: 4, y: 68 + selected * 58, width: 792, height: 58, fill: '#1a37dc' });
+  shape('path', { d: 'M2 5H797V477H2Z M2 66H797 M2 418H797', fill: 'none', stroke: '#1a37dc', 'stroke-width': 3 });
+  write('设置', 20, 50, '#ffe640');
+  write('M：退出', 780, 50, '#fff', 'e');
+  ITEMS.forEach(([name, value], i) => {
+    write(name, 20, 112 + i * 58, '#fff');
+    write(value(), 780, 112 + i * 58, '#b0f3ff', 'e');
+  });
+  write('↑↓选择   +−调整', 400, 462, '#90fa50', 'm');
+}
+
+/* ================= CHUYỂN MÀN HÌNH, NGUỒN, NÚT BẤM ================= */
+let screen = 'off', timers = [];
+let external = false;                  // true khi nhận dữ liệu thật qua MoxinDash.set()
+let throttle = 0, braking = false, speedMs = 0, usedWh = 0;
+
+function show(name) {
+  screen = name;
+  for (const id of ['boot', 'main', 'menu']) $(id).style.display = id === name ? '' : 'none';
+  if (name === 'main') render();
+  if (name === 'menu') renderMenu();
+}
+
+
+
+
+
+
+/* ================= GPS：真实定位速度 ================= */
+let gpsWatchId = null;
+let lastGPSPoint = null;
+let lastTripTick = 0;
+const GPS_MAX_ACCURACY = 35; // 精度差于此值时不更新速度
+function distanceMeters(aLat, aLon, bLat, bLon) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (bLat-aLat)*rad, dLon = (bLon-aLon)*rad;
+  const q = Math.sin(dLat/2)**2 + Math.cos(aLat*rad)*Math.cos(bLat*rad)*Math.sin(dLon/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(q), Math.sqrt(1-q));
+}
+function gpsSuccess(pos) {
+  const c = pos.coords;
+  const now = pos.timestamp || Date.now();
+  if (Number.isFinite(c.accuracy) && c.accuracy > GPS_MAX_ACCURACY) {
+    data.status = 'GPS信号较弱';
+    render();
+    return;
+  }
+  let kmh = Number.isFinite(c.speed) && c.speed >= 0 ? c.speed * 3.6 : null;
+  if (kmh === null && lastGPSPoint) {
+    const seconds = (now-lastGPSPoint.time)/1000;
+    if (seconds > 0.25 && seconds < 10) {
+      kmh = distanceMeters(lastGPSPoint.lat,lastGPSPoint.lon,c.latitude,c.longitude)/seconds*3.6;
+    }
+  }
+  lastGPSPoint = {lat:c.latitude, lon:c.longitude, time:now};
+  if (kmh === null || !Number.isFinite(kmh)) kmh = data.speed;
+  // GPS noise guard; this is a real GPS reading, not the former throttle simulation.
+  data.speed = clamp(kmh, 0, 400);
+  data.rpm = data.speed / 3.6 / settings.wheel * 60 * CFG.motorRatio;
+  data.output = data.speed > 0.5 ? 100 : 0;
+  const tick = now/1000;
+  if (lastTripTick) {
+    const elapsed = Math.max(0, Math.min(3, tick-lastTripTick));
+    const km = data.speed/3600*elapsed;
+    data.trip += km;
+    data.odo += km;
+  }
+  lastTripTick = tick;
+  data.status = 'GPS已连接';
+  render();
+}
+function gpsError(err) {
+  const messages = {1:'请允许定位权限',2:'GPS信号不可用',3:'GPS定位超时'};
+  data.status = messages[err && err.code] || 'GPS定位失败';
+  render();
+}
+function startGPS() {
+  if (!('geolocation' in navigator)) {
+    data.status = '浏览器不支持GPS'; render(); return;
+  }
+  data.status = '正在搜索GPS…'; render();
+  gpsWatchId = navigator.geolocation.watchPosition(gpsSuccess, gpsError, {
+    enableHighAccuracy:true, maximumAge:1000, timeout:15000
+  });
+}
+window.addEventListener('pagehide', () => {
+  if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+});
+
+/* ================= NỐI DỮ LIỆU THẬT (tuỳ chọn) =================
+   MoxinDash.set({ speed: 45, voltage: 92.3, busA: 80, phaseA: 210, rpm: 2700 });
+   Ví dụ với ESP32 gửi JSON qua WebSocket:
+   new WebSocket('ws://192.168.4.1/ws').onmessage = e => MoxinDash.set(JSON.parse(e.data));
+*/
+window.MoxinDash = {
+  data,
+  set(values) { Object.assign(data, values); if (screen === 'main') render(); },
+  show
+};
+
+/* ================= 启动：仅显示仪表 + GPS ================= */
+(function init() {
+  document.querySelectorAll('#main text').forEach(el => put(el));
+  show('main');
+  data.status = '正在搜索GPS…';
+  render();
+  startGPS();
+})();
+})();
+</script>
+</body>
+</html>
